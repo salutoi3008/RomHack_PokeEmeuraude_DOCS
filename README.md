@@ -74,8 +74,8 @@ Exemple de Pokémon :
 - [x] Équipes Vanilla des 8 champions d'arène, du Conseil 4 et du Champion de la Ligue
 - [ ] Équipes Hack des champions d'arène
 - [ ] Équipes Hack du Conseil 4 et du Champion de la Ligue
-- [ ] Captures d'écran des arènes
-- [ ] Portraits des dresseurs
+- [x] Captures d'écran des arènes
+- [x] Portraits des dresseurs
 
 ## Crédits
 
