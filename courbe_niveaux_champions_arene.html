@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- <!DOCTYPE html> : indique au navigateur "ce document est du HTML5". Toujours en 1ère ligne. -->
+
+<html lang="fr">
+<!-- <html> : balise racine, elle contient TOUT le reste du document. -->
+<!-- lang="fr" : indique que le contenu est en français (aide les lecteurs d'écran, la traduction auto, etc.) -->
+
+<head>
+<!-- <head> : contient les infos "techniques" de la page, invisibles à l'écran (titre d'onglet, liens CSS/JS, etc.) -->
+
+<meta charset="UTF-8">
+<!-- Indique au navigateur l'encodage des caractères. UTF-8 = supporte tous les accents (é, à, œ...) -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Dit au navigateur mobile : "utilise la largeur réelle de l'écran, ne zoome pas artificiellement".
+     Indispensable pour que la page soit lisible sur téléphone. -->
+
+<title>Courbe de niveaux — Champions d'arène</title>
+<!-- Le texte affiché dans l'onglet du navigateur. -->
+
+<link rel="stylesheet" href="courbe_niveaux.css">
+<!-- Charge le fichier CSS externe (styles/couleurs/mise en page).
+     "rel=stylesheet" = le type de lien, "href" = le chemin du fichier.
+     Le fichier CSS doit être dans le MÊME dossier que ce fichier HTML. -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- Charge la bibliothèque Chart.js depuis un serveur externe (CDN).
+     C'est elle qui sait dessiner des graphiques (courbes, axes, légende...).
+     On ne réécrit pas ce code nous-mêmes, on l'importe tout prêt. -->
+
+</head>
+<!-- Fin de la section "tête" du document -->
+
+<body>
+<!-- <body> : contient tout ce qui est VISIBLE à l'écran. -->
+
+<div class="wrap">
+<!-- <div> = un simple conteneur (une boîte) sans signification particulière.
+     class="wrap" = on lui donne un nom pour pouvoir le styliser en CSS (voir courbe_niveaux.css). -->
+
+  <h1>Courbe de niveaux — Champions d'arène (Pokémon Émeraude hack)</h1>
+  <!-- <h1> = titre principal de la page (il ne doit y en avoir qu'un par page, pour le référencement/accessibilité) -->
+
+  <p class="sub">Vanilla vs. cible du hard-mode hack</p>
+  <!-- <p> = paragraphe de texte simple. class="sub" pour le styliser comme sous-titre en CSS. -->
+
+  <div class="panel">
+  <!-- Un autre conteneur, class="panel" = la "carte" grise qui va contenir le graphique + le tableau -->
+
+    <canvas id="chart"></canvas>
+    <!-- <canvas> = une zone de dessin vide. C'est une balise spéciale HTML faite pour être dessinée
+         par du JavaScript (ici, par Chart.js). Toute seule, elle n'affiche rien.
+         id="chart" = un identifiant unique, utilisé plus tard dans le JS pour la retrouver. -->
+
+    <table>
+    <!-- <table> = début d'un tableau HTML -->
+
+      <thead>
+      <!-- <thead> = "table head", la ligne d'en-tête du tableau (les titres de colonnes) -->
+        <tr>
+        <!-- <tr> = "table row", une ligne du tableau -->
+          <th>Champion</th>
+          <!-- <th> = "table header", une cellule d'EN-TÊTE (en gras/stylée différemment d'une cellule normale) -->
+          <th class="num">Vanilla</th>
+          <th class="num">Hack</th>
+          <th class="diff">Écart</th>
+        </tr>
+      </thead>
+
+      <tbody id="table-body"></tbody>
+      <!-- <tbody> = "table body", le corps du tableau (les lignes de données).
+           Il est VIDE ici : c'est le fichier JS qui va le remplir dynamiquement avec les 10 lignes
+           de données, pour ne pas avoir à les écrire deux fois (dans le JS ET dans le HTML).
+           id="table-body" = identifiant utilisé par le JS pour le retrouver et y ajouter du contenu. -->
+
+    </table>
+    <!-- Fin du tableau -->
+
+  </div>
+  <!-- Fin de .panel -->
+
+</div>
+<!-- Fin de .wrap -->
+
+<script src="courbe_niveaux.js"></script>
+<!-- Charge notre fichier JavaScript personnel, qui contient les données et la logique du graphique.
+     Placé en bas du <body> (et non dans le <head>) pour que le HTML soit déjà chargé
+     quand le script s'exécute (le script a besoin de trouver #chart et #table-body, qui doivent
+     déjà exister dans la page à ce moment-là). -->
+
+</body>
+<!-- Fin du contenu visible -->
+
+</html>
+<!-- Fin du document -->

@@ -1,0 +1,190 @@
+/* ============================================================
+   VARIABLES DE COULEUR
+   :root = sélecteur qui cible la racine du document (équivalent à <html>).
+   On y déclare des "variables CSS" (custom properties), qui commencent
+   toujours par "--". Ça permet de changer une couleur à UN SEUL endroit
+   et que ça se répercute partout où elle est utilisée avec var(--nom).
+   ============================================================ */
+:root {
+  --bg: #14161c;       /* couleur de fond de toute la page */
+  --panel: #1d2028;    /* couleur de fond de la "carte" qui contient graphique + tableau */
+  --text: #e8e9ee;     /* couleur du texte principal (presque blanc) */
+  --muted: #9aa0ad;    /* couleur du texte secondaire, moins important (gris clair) */
+  --grid: #2b2f3a;     /* couleur des bordures et lignes de séparation */
+  --vanilla: #8a93a6;  /* couleur associée à la courbe "vanilla" dans le graphique */
+  --hack: #4fd1c5;     /* couleur associée à la courbe "hack" dans le graphique */
+  --accent: #f4a940;   /* couleur d'accentuation, utilisée pour les écarts "+X" dans le tableau */
+}
+
+/* ============================================================
+   RESET DE BASE
+   ============================================================ */
+* {
+  /* Le sélecteur * cible TOUS les éléments de la page, sans exception. */
+  box-sizing: border-box;
+  /* Par défaut, si tu donnes width:200px + padding:20px à un élément,
+     sa largeur RÉELLE affichée devient 240px (200 + 20 de chaque côté).
+     Avec border-box, le padding et la bordure sont inclus DANS les 200px.
+     Ça évite des calculs mentaux compliqués et des débordements inattendus. */
+}
+
+/* ============================================================
+   CORPS DE LA PAGE
+   ============================================================ */
+body {
+  margin: 0;
+  /* Les navigateurs ajoutent une marge par défaut autour du <body>.
+     On la met à 0 pour contrôler nous-mêmes tous les espacements. */
+
+  background: var(--bg);
+  /* On utilise la variable définie plus haut plutôt que de réécrire #14161c */
+
+  color: var(--text);
+  /* Couleur du texte par défaut pour toute la page */
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Liste de polices par ordre de préférence : le navigateur essaie la 1ère,
+     si elle n'existe pas sur l'appareil il passe à la suivante, etc.
+     Ce sont toutes des polices "système" (déjà installées sur Mac/Windows/Android)
+     donc pas besoin de les télécharger : chargement instantané. */
+
+  padding: 24px;
+  /* Espace intérieur entre les bords de la fenêtre et le contenu */
+}
+
+/* ============================================================
+   CONTENEUR PRINCIPAL
+   ============================================================ */
+.wrap {
+  /* Le point devant "wrap" signifie : cible les éléments avec class="wrap" */
+
+  max-width: 980px;
+  /* La boîte ne dépassera jamais 980px de large, même sur un très grand écran.
+     Évite d'avoir des lignes de texte illisibles car trop longues. */
+
+  margin: 0 auto;
+  /* margin: [haut-bas] [gauche-droite].
+     "auto" pour gauche/droite = centre horizontalement l'élément dans la page. */
+}
+
+h1 {
+  font-size: 1.3rem;
+  /* 1.3rem = 1.3 fois la taille de police par défaut du navigateur (souvent 16px, donc ~20.8px).
+     "rem" est préféré à "px" car ça reste cohérent si l'utilisateur change les réglages
+     d'accessibilité de son navigateur. */
+
+  margin: 0 0 4px 0;
+  /* margin: haut droite bas gauche (sens horaire).
+     Ici : 0 en haut, 0 à droite, 4px en bas, 0 à gauche.
+     = juste un petit espace sous le titre. */
+}
+
+p.sub {
+  /* Cible uniquement les <p> qui ont aussi class="sub" (et pas tous les <p>) */
+
+  color: var(--muted);
+  margin: 0 0 20px 0;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   LA "CARTE" QUI CONTIENT LE GRAPHIQUE ET LE TABLEAU
+   ============================================================ */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--grid);
+  /* border: [épaisseur] [style] [couleur] */
+
+  border-radius: 12px;
+  /* Arrondit les 4 coins de la boîte avec un rayon de 12px */
+
+  padding: 20px;
+  /* Espace intérieur entre les bords de la carte et son contenu (graphique/tableau) */
+}
+
+canvas {
+  max-height: 480px;
+  /* Empêche le graphique de devenir démesurément grand en hauteur */
+}
+
+/* ============================================================
+   LE TABLEAU DE DONNÉES
+   ============================================================ */
+table {
+  width: 100%;
+  /* Le tableau prend toute la largeur disponible dans .panel */
+
+  border-collapse: collapse;
+  /* Par défaut, chaque cellule de tableau a sa propre bordure, ce qui crée
+     un effet de double-trait entre deux cellules voisines.
+     "collapse" fusionne ces bordures en une seule ligne fine. */
+
+  margin-top: 24px;
+  /* Espace au-dessus du tableau, pour le séparer du graphique juste au-dessus */
+
+  font-size: 0.85rem;
+  /* Texte un peu plus petit que le texte normal, car c'est un tableau dense */
+}
+
+th, td {
+  /* La virgule = "applique ce style aux <th> ET aux <td>" */
+
+  text-align: left;
+  /* Aligne le texte à gauche par défaut */
+
+  padding: 8px 10px;
+  /* padding: [haut-bas] [gauche-droite] = espace intérieur de chaque cellule */
+
+  border-bottom: 1px solid var(--grid);
+  /* Une seule ligne fine SOUS chaque cellule (pas sur les 4 côtés) : ça donne
+     l'effet de lignes horizontales séparant chaque ligne du tableau */
+}
+
+th {
+  color: var(--muted);
+  /* Les en-têtes de colonnes sont en gris (moins visuellement dominants que les données) */
+
+  font-weight: 600;
+  /* Légèrement plus gras que le texte normal (400 = normal, 700 = gras, 600 = entre les deux) */
+}
+
+/* ============================================================
+   NOM DU DRESSEUR CLIQUABLE (renvoie vers sa fiche)
+   ============================================================ */
+.champion-link {
+  color: var(--text);
+  text-decoration: none;
+  /* Par défaut, un lien <a> est souligné et bleu : on reprend la couleur
+     de texte normale pour rester cohérent avec le reste du tableau. */
+}
+.champion-link:hover {
+  color: var(--hack);
+  text-decoration: underline;
+  /* Au survol seulement, on montre que c'est cliquable (couleur + soulignement) */
+}
+
+/* ============================================================
+   ALIGNEMENT DES COLONNES NUMÉRIQUES
+   ============================================================ */
+td.num {
+  /* Cible les <td> qui ont AUSSI class="num" (les colonnes Vanilla / Hack) */
+
+  text-align: right;
+  /* Les nombres sont plus faciles à comparer visuellement quand ils sont
+     alignés à droite (les unités s'alignent, les dizaines s'alignent, etc.) */
+
+  font-variant-numeric: tabular-nums;
+  /* Force tous les chiffres à occuper la même largeur (par défaut, un "1" est
+     plus étroit qu'un "8" dans beaucoup de polices). Ça évite que les chiffres
+     "dansent" visuellement d'une ligne à l'autre du tableau. */
+}
+
+td.diff {
+  /* Cible la colonne "Écart" */
+
+  text-align: right;
+  color: var(--accent);
+  /* Couleur orange pour faire ressortir visuellement l'écart de niveau */
+
+  font-variant-numeric: tabular-nums;
+}

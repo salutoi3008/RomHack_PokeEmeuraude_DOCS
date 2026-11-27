@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="page-title">Fiche dresseur</title>
+
+<!-- On réutilise EXACTEMENT le même fichier CSS que la page de la courbe,
+     pour garder les mêmes couleurs, la même police, la même "carte" grise.
+     fiche_dresseur.css ne contient QUE les styles propres à cette page
+     (header du dresseur, cartes Pokémon...), il vient compléter l'autre. -->
+<link rel="stylesheet" href="courbe_niveaux.css">
+<link rel="stylesheet" href="fiche_dresseur.css">
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back-link" href="courbe_niveaux_champions_arene.html">&larr; Retour à la courbe de niveaux</a>
+
+  <!-- En-tête : sprite, nom, rôle, lieu, badge -->
+  <div class="panel dresseur-header">
+    <img id="dresseur-sprite" class="dresseur-sprite" src="" alt="">
+    <div>
+      <h1 id="dresseur-name">—</h1>
+      <p class="sub" id="dresseur-role">—</p>
+      <p class="sub" id="dresseur-location"></p>
+    </div>
+    <span class="badge-pill" id="dresseur-badge"></span>
+  </div>
+
+  <!-- Capture d'écran de l'arène -->
+  <div class="panel">
+    <img id="dresseur-arena" class="arena-image" src="" alt="Arène">
+  </div>
+
+  <!-- Les 2 équipes côte à côte (l'une sous l'autre sur mobile, voir le CSS) -->
+  <div class="teams-grid">
+    <div class="panel team-panel">
+      <h2 class="team-title vanilla-title">Équipe Vanilla</h2>
+      <div id="team-vanilla" class="team-cards"></div>
+    </div>
+
+    <div class="panel team-panel">
+      <h2 class="team-title hack-title">Équipe Hack</h2>
+      <div id="team-hack" class="team-cards"></div>
+    </div>
+  </div>
+
+  <!-- Navigation vers le dresseur précédent/suivant, sans repasser par le tableau -->
+  <div class="nav-buttons">
+    <a id="nav-prev" class="nav-btn" href="#">&larr; Précédent</a>
+    <a id="nav-next" class="nav-btn" href="#">Suivant &rarr;</a>
+  </div>
+
+</div>
+
+<!-- L'ordre compte : dresseurs-data.js doit être chargé AVANT fiche_dresseur.js,
+     puisque ce dernier utilise la variable "dresseurs" définie dans le premier. -->
+<script src="dresseurs-data.js"></script>
+<script src="fiche_dresseur.js"></script>
+</body>
+</html>
