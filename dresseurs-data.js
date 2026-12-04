@@ -134,7 +134,48 @@ const dresseurs = [
         nature: "?"
       }
     ],
-    hackTeam: []
+    hackTeam: [
+      {
+        pokemon: "Hariyama",
+        dex: 297,
+        level: "?",
+        types: ["Combat"],
+        moves: ["Vampi-Poing", "Sabotage", "Poing Glace", "Séisme"],
+        ability: "Cran",
+        item: "Veste de Combat",
+        nature: "Rigide"
+      },
+      {
+        pokemon: "Chapignon",
+        dex: 286,
+        level: "?",
+        types: ["Plante", "Combat"],
+        moves: ["Canon Graine", "Façade", "Gonflette", "Abri"],
+        ability: "Soin Poison",
+        item: "Orbe Toxique",
+        nature: "Prudent"
+      },
+      {
+        pokemon: "Scarhino",
+        dex: 214,
+        level: "?",
+        types: ["Insecte", "Combat"],
+        moves: ["Close Combat", "Mégacorne", "Sabotage", "Façade"],
+        ability: "Cran",
+        item: "Orbe Flamme",
+        nature: "Jovial"
+      },
+      {
+        pokemon: "Tartard",
+        dex: 62,
+        level: "?",
+        types: ["Eau", "Combat"],
+        moves: ["Close Combat", "Aqua-Brèche", "Sabotage", "Séisme"],
+        ability: "Glissade",
+        item: "Orbe Vie",
+        nature: "Rigide"
+      }
+    ]
   },
   {
     id: "voltere", name: "Voltère", role: "Champion d'arène n°3",
