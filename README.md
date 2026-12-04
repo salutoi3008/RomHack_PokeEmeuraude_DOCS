@@ -2,7 +2,6 @@
 
 Rom hack de **Pokémon Émeraude** (version française, GBA). Ce dépôt regroupe les documents, outils de suivi et ressources liés au projet.
 
-> ⚠️ **Aucune ROM n'est incluse dans ce dépôt.** Les ROM commerciales sont protégées par le droit d'auteur : ne les publie pas sur GitHub. Si tu veux partager ta rom, distribue plutôt un **patch** (`.ups` ou `.bps`) à appliquer sur une ROM d'origine.
 
 ## Contenu du dépôt
 
@@ -19,7 +18,6 @@ rom hack/
     └── images/
         ├── arenes/                           # Captures d'écran des arènes
         └── sprites/                          # Portraits des dresseurs
-            └── pokemon/                      # (sprites Pokémon locaux, optionnel)
 ```
 
 *(Complète cette arborescence avec les autres dossiers de ta rom : scripts, cartes, tableurs, notes, etc.)*
