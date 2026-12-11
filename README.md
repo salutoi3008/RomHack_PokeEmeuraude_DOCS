@@ -7,7 +7,6 @@ Rom hack de **Pokémon Émeraude** (version française, GBA). Ce dépôt regroup
 
 ```
 rom hack/
-└── Changement Arènes+Ligue/
     ├── courbe_niveaux_champions_arene.html   # Page : courbe de niveaux des champions
     ├── courbe_niveaux.css                    # Styles communs (couleurs, cartes)
     ├── courbe_niveaux.js                     # Script de la courbe / du tableau
@@ -18,6 +17,10 @@ rom hack/
     └── images/
         ├── arenes/                           # Captures d'écran des arènes
         └── sprites/                          # Portraits des dresseurs
+    └── docs/
+        ├── Champions_Adherents_Team_Chrono.docx
+        ├── Equipes_Champions_Arene .docx
+        ├── ROM_Hack_Pokemon_Emeraude_Document_de_conception.docx
 ```
 
 *(Complète cette arborescence avec les autres dossiers de ta rom : scripts, cartes, tableurs, notes, etc.)*
