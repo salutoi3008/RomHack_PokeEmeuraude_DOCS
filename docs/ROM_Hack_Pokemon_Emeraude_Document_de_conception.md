@@ -359,9 +359,9 @@ Les équipes des trois adhérents (Voltère, Alizée, Lévy & Tatia) sont détai
 | Pokémon | Niv. | Type(s) | Rôle / Notes |
 |---|---|---|---|
 | Théffroi | 69 | Plante / Spectre | Très utile en 2 vs 2 |
-| Gromagon | 70 | Acier / Spectre | Attaquant rapide  |
+| Gromagon | 70 | Acier / Spectre | Attaquant rapide (type modifié) |
 | Mimiqui | 70 | Spectre / Fée | Mur / Déguisement |
-| Ténéfix | 71 | Ténèbres / Spectre | Support / mur |
+| Ténéfix | 71 | Ténèbres / Spectre | Support / mur (type modifié) |
 | **Sylveroy Cavalier d'Effroi** | **72** | **Psy / Spectre** | **Légendaire** |
 | **Éctoplasma** | **73** | **Spectre / Poison** | **Ace – Méga-Éctoplasma** |
 
